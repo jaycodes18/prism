@@ -1,9 +1,9 @@
 {
-  "name": "sound-for-all",
+  "name": "prism",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A real-time synesthetic painting engine that turns sound into evolving generative art.",
+  "description": "Prism - a real-time synesthetic music player that turns sound into evolving generative art.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

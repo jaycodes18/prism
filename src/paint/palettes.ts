@@ -1,48 +1,22 @@
-// A palette shapes the mood of the artwork. `hueShift` rotates the pitch-derived
-// hue, `sat`/`light` set base HSL, and `background` is the canvas fade color.
+// Visual configuration. Color is full-spectrum rainbow (no palette picker),
+// derived from the audio's own frequency content so the art tracks the tune.
 
-export interface Palette {
-  id: string;
+// Canvas fade color (deep near-black with a hint of blue).
+export const BACKGROUND = "6, 8, 18";
+
+export type PaintMode = "warp" | "bloom" | "ribbons" | "aurora" | "bubbles";
+
+export interface ModeInfo {
+  id: PaintMode;
   name: string;
-  hueShift: number;
-  sat: number;
-  light: number;
-  background: string; // rgb without alpha, e.g. "6, 8, 20"
 }
 
-export const PALETTES: Palette[] = [
-  {
-    id: "aurora",
-    name: "Aurora",
-    hueShift: 0,
-    sat: 85,
-    light: 60,
-    background: "6, 10, 24",
-  },
-  {
-    id: "ember",
-    name: "Ember",
-    hueShift: -40,
-    sat: 90,
-    light: 55,
-    background: "18, 6, 8",
-  },
-  {
-    id: "spectrum",
-    name: "Spectrum",
-    hueShift: 60,
-    sat: 95,
-    light: 62,
-    background: "4, 4, 8",
-  },
-  {
-    id: "mono",
-    name: "Ink",
-    hueShift: 0,
-    sat: 12,
-    light: 72,
-    background: "10, 10, 12",
-  },
+export const MODES: ModeInfo[] = [
+  { id: "warp", name: "Warp" },
+  { id: "bloom", name: "Bloom" },
+  { id: "ribbons", name: "Ribbons" },
+  { id: "aurora", name: "Aurora" },
+  { id: "bubbles", name: "Bubbles" },
 ];
 
-export const DEFAULT_PALETTE = PALETTES[0];
+export const DEFAULT_MODE: PaintMode = "warp";

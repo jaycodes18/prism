@@ -5,3 +5,5 @@ dist-ssr
 .DS_Store
 .vercel
 *.log
+*.tsbuildinfo
+node_modules/.tmp

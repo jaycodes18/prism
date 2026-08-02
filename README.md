@@ -1,33 +1,50 @@
-# Sound for All
+# Prism — see the music
 
-**Music, made visible.** A real-time synesthetic painting engine that turns
-sound into an evolving generative artwork — so everyone, including people who
-are deaf or hard of hearing, can experience the *shape* of sound.
+**Prism turns sound into a living painting.** Press play and your music becomes
+an evolving, generative artwork in real time — so everyone, including people who
+are deaf or hard of hearing, can experience the *shape* of a song.
 
 Built for [Hack the Arts](https://hackthearts.devpost.com/) — "Create art that
 couldn't exist without technology."
 
+![Prism](public/covers/cover1.png)
+
 ## What it does
 
-Play a song, sing, or upload an audio file. Sound for All listens through the
-Web Audio API and paints a living canvas in real time:
+Prism is a browser-based music player wrapped around a real-time audio
+visualizer. Pick a track from the built-in playlist (or upload your own, or use
+your microphone), and Prism analyzes the audio live with the Web Audio API and
+paints the canvas behind a transparent, Spotify-style player.
 
-- **Pitch → color.** The dominant frequency is mapped onto the color wheel by
-  pitch class, the way a synesthete might "see" a note.
-- **Loudness → energy.** Louder passages spawn more particles and push them
-  outward from the center.
-- **Bass → slow, deep blooms. Treble → sharp, bright sparks.** The frequency
-  spectrum shapes the brushwork.
-- **Beats → radial bursts.** A lightweight onset detector fires accent sparks.
-- **It accumulates.** The canvas is never fully cleared — trails build up so
-  every song composes a unique, lasting painting you can save as a PNG.
+- **The colors come from the cover art.** Each track's album cover is sampled at
+  runtime; its palette drives the entire scene and UI accents, so every song
+  looks unique.
+- **The visuals track the tune.** Every mode is driven by the live frequency
+  spectrum, waveform, and a beat detector — motion follows the music, not a
+  random timer.
+- **Five visual modes:**
+  - **Warp** — a hyperspace tunnel of light streaks that surges on every beat.
+  - **Bloom** — soft blooming flowers of light seeded by the active frequencies.
+  - **Ribbons** — flowing 3D twisting silk ribbons that billow with the music.
+  - **Aurora** — northern-lights curtains that travel sideways and react per band.
+  - **Bubbles** — iridescent, morphing "metamorphic" glass blobs (inspired by
+    Opera's live wallpapers) with an oil-slick rainbow sheen.
+- **A full player** — play/pause, next/previous, a seek bar with time, volume,
+  and a playlist panel.
+- **Save artwork** exports the current canvas as a PNG.
 
 ## Why it couldn't exist without technology
 
 There is no non-digital way to translate live audio, frame by frame, into a
-responsive generative painting. The artwork *is* the computation: FFT analysis,
-a flow-field particle system, and additive blending running at 60fps in the
-browser.
+responsive painting. The artwork *is* the computation: FFT analysis, a beat
+detector, particle/flow systems, and additive-glow rendering running at 60fps in
+the browser.
+
+## Accessibility
+
+Prism reframes listening as *seeing*. The visuals give a persistent, expressive
+visual description of the music — pitch, loudness, rhythm, and texture — so the
+experience of a song is available to people who can't hear it.
 
 ## Run locally
 
@@ -36,8 +53,7 @@ npm install
 npm run dev
 ```
 
-Then open the printed local URL. Allow microphone access, or click **Upload a
-song**.
+Open the printed local URL and press play.
 
 ## Build
 
@@ -48,24 +64,43 @@ npm run preview
 
 ## Tech
 
-- Vite + React + TypeScript
-- Web Audio API (`AnalyserNode`, FFT) for feature extraction
-- HTML5 Canvas 2D with additive (`lighter`) blending for the paint engine
+- **Vite + React + TypeScript**
+- **Web Audio API** (`AnalyserNode`, FFT + time-domain) for feature extraction
+  and a lightweight onset/beat detector
+- **HTML5 Canvas 2D** with additive (`lighter`) blending, conic gradients, and
+  quadratic curves for the paint engine
+- Runtime **cover-art color extraction** (canvas `getImageData`) for theming
+
+### Project structure
+
+```
+src/
+  App.tsx            # UI, player, render loop
+  audio/AudioEngine  # Web Audio pipeline + feature extraction
+  paint/PaintEngine  # the five visual modes
+  paint/palettes     # mode config
+  colorExtract.ts    # samples cover art into a palette
+  songs.ts           # built-in playlist metadata
+public/
+  songs/             # bundled royalty-free tracks
+  covers/            # generated album covers
+```
 
 ## Controls
 
-- **Mic / Upload** — choose a live sound source
-- **Palettes** (top right) — Aurora, Ember, Spectrum, Ink
-- **Clear** — start a fresh canvas
-- **Save artwork** — download the current painting as a PNG
-
-## Accessibility
-
-The bass/mid/treble meters and the pitch readout give a persistent visual
-description of the sound alongside the artwork, reinforcing the goal of making
-music perceivable without hearing.
+- **Playlist** (list icon) — choose a track
+- **Play / Pause / Prev / Next**, **seek bar**, **volume**
+- **Modes** (top) — Warp, Bloom, Ribbons, Aurora, Bubbles
+- **Mic / Upload** — use your own sound source
+- **Save art** — download the current painting as a PNG
 
 ## Attribution
 
-- All visuals and code are original and written during the build period.
-- Any music used in the demo video is credited in the video description.
+- **Music:** demo tracks by [SoundHelix](https://www.soundhelix.com/) (Tobias
+  Rebmann), free to use with attribution.
+- **Album covers:** generated abstract art created for this project.
+- All code and visuals are original, written during the build period.
+
+## License
+
+Released under the MIT License. See `LICENSE`.
